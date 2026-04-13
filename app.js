@@ -227,7 +227,7 @@ function buildMatrixModel() {
     personDayMap.set(date, current);
   }
 
-  const headers = ["名称", ...dateCols.map((d) => toMMDD(d)), "月合计(HH:MM)"];
+  const headers = ["名称", ...dateCols.map((d) => toMMDD(d)), "月合计"];
   const rows = [];
 
   for (const summaryRow of state.summaryRows) {
@@ -241,6 +241,10 @@ function buildMatrixModel() {
       const entry = personDays.get(d);
       return toHHMM(Number(entry?.minutes || 0));
     });
+    const minuteCells = dateCols.map((d) => {
+      const entry = personDays.get(d);
+      return Number(entry?.minutes || 0);
+    });
 
     rows.push({
       type: "punch",
@@ -250,8 +254,15 @@ function buildMatrixModel() {
     });
 
     rows.push({
+      type: "minute",
+      nameLabel: `${name} 分钟`,
+      cells: minuteCells,
+      total: Number(summaryRow["月加班时长(分钟)"] || 0),
+    });
+
+    rows.push({
       type: "overtime",
-      nameLabel: `${name} 日加班`,
+      nameLabel: `${name} 小时`,
       cells: overtimeCells,
       total: summaryRow["月加班时长(HH:MM)"],
     });
@@ -280,10 +291,20 @@ function renderMatrixTable() {
   el.matrixHeadRow.innerHTML = headCells.join("");
 
   const bodyRows = model.rows.map((row) => {
-    const rowClass =
-      row.type === "punch" ? "person-punch-row" : "person-overtime-row";
-    const cellClass = row.type === "punch" ? "punch" : "num";
-    const totalClass = row.type === "punch" ? "empty-total" : "num total";
+    let rowClass = "person-overtime-row";
+    let cellClass = "num";
+    let totalClass = "num total";
+
+    if (row.type === "punch") {
+      rowClass = "person-punch-row";
+      cellClass = "punch";
+      totalClass = "empty-total";
+    } else if (row.type === "minute") {
+      rowClass = "person-minute-row";
+      cellClass = "num minute";
+      totalClass = "num total minute-total";
+    }
+
     const cellsHtml = row.cells
       .map((cell) => `<td class="${cellClass}">${escapeHtml(cell)}</td>`)
       .join("");

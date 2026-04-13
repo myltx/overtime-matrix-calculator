@@ -226,17 +226,31 @@ tr:hover td {
   background: #fafcff;
 }
 
+#matrixTable tr.person-minute-row td {
+  background: #f8fafc;
+}
+
 #matrixTable tr.person-overtime-row td {
   border-bottom: 2px solid #dbe7f5;
 }
 
 #matrixTable tr.person-punch-row td.sticky-col,
+#matrixTable tr.person-minute-row td.sticky-col,
 #matrixTable tr.person-overtime-row td.sticky-col {
   background: #f5f9ff;
 }
 
 #matrixTable td.num {
   font-variant-numeric: tabular-nums;
+}
+
+#matrixTable td.minute {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+#matrixTable td.minute-total {
+  background: #dcfce7;
 }
 
 .panel h2 {
