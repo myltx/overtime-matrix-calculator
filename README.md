@@ -37,3 +37,8 @@ http://localhost:8080
 ## 说明
 - 本工具是纯前端页面，文件在浏览器本地解析，不上传服务器。
 - 依赖 `SheetJS` CDN（`xlsx.full.min.js`）。
+
+## Cloudflare 缓存说明
+- 项目根目录已提供 `_headers`，对 `index.html`、`app.js`、`style.css` 关闭缓存。
+- `index.html` 中已为 `app.js` / `style.css` 增加版本参数（如 `?v=20260413-1`）。
+- 每次发版建议更新该版本号，确保用户及时拿到最新资源。
