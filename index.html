@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>加班时长统计工具</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <section class="panel controls">
+        <div class="control-row compact">
+          <label for="fileInput">文件</label>
+          <input id="fileInput" type="file" accept=".xlsx,.xls" />
+        </div>
+
+        <div class="control-row inline compact">
+          <label for="overtimeStart">起算</label>
+          <input id="overtimeStart" type="time" value="19:00" />
+        </div>
+
+        <div class="control-row inline compact">
+          <label for="ignoreUnderMinutes">免计&lt;</label>
+          <input
+            id="ignoreUnderMinutes"
+            type="number"
+            min="0"
+            step="1"
+            value="10"
+          />
+          <span class="unit">分钟</span>
+        </div>
+
+        <div class="control-row actions">
+          <button id="parseBtn" type="button">开始解析计算</button>
+          <button id="exportDetailCsvBtn" type="button" disabled>导出每日明细 CSV</button>
+          <button id="exportSummaryCsvBtn" type="button" disabled>导出人员汇总 CSV</button>
+          <button id="exportXlsxBtn" type="button" disabled>导出 Excel</button>
+        </div>
+
+        <p id="status" class="status">等待导入文件</p>
+      </section>
+
+      <section class="panel" id="matrixPanel" hidden>
+        <h2>加班统计矩阵</h2>
+        <div class="table-wrap">
+          <table id="matrixTable">
+            <thead>
+              <tr id="matrixHeadRow"></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

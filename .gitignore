@@ -1,0 +1,17 @@
+# OS files
+.DS_Store
+
+# Logs
+*.log
+
+# Local environment files
+.env
+.env.*
+
+# Attendance source/export data (avoid committing personal data)
+*.xlsx
+*.xls
+*.csv
+
+# Common build output
+dist/
